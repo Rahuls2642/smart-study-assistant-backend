@@ -1,4 +1,4 @@
-import 'dotenv/config'; 
+import 'dotenv/config';
 import express from 'express';
 import cors from 'cors';
 import uploadRoutes from './routes/uploadRoutes.js';
@@ -10,9 +10,10 @@ const port = process.env.PORT || 3000;
 
 app.use(cors());
 app.use(express.json());
-app.use('/api/auth',authRoutes)
+app.use('/api/auth', authRoutes)
 app.use('/api', uploadRoutes);
 app.use('/api', queryRoutes);
+app.get("/health", (req, res) => res.status(200).send("ok"));
 
 app.get("/test-db", async (req, res) => {
   try {
