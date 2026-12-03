@@ -1,18 +1,19 @@
 import axios from "axios";
 
-const API_KEY = process.env.GROQ_API_KEY;
-
 export const getAnswer = async (question, context) => {
   try {
+    const apiKey = process.env.GROQ_API_KEY;
+    const model = process.env.GROQ_MODEL || "openai/gpt-oss-120b";
+
     const response = await axios.post(
       "https://api.groq.com/openai/v1/chat/completions",
       {
-        model: "llama-3.1-8b-instant",
+        model,
         messages: [
           {
             role: "system",
             content:
-              "Answer ONLY using the provided context. If answer is not found, say 'Not in document'."
+              "You are a helpful study assistant. Answer clearly and accurately using ONLY the provided context. Format your response cleanly using Markdown with clear bold headings, proper paragraphs, and each bullet point on its own new line. If the answer is not found in the context, say 'Not in document'."
           },
           {
             role: "user",
@@ -22,7 +23,7 @@ export const getAnswer = async (question, context) => {
       },
       {
         headers: {
-          Authorization: `Bearer ${API_KEY}`,
+          Authorization: `Bearer ${apiKey}`,
           "Content-Type": "application/json"
         }
       }

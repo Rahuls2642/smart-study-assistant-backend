@@ -18,8 +18,8 @@ const queryDocuments = async (req, res) => {
    LIMIT 5`,
   [`[${questionEmbedding.join(",")}]`, useId] 
 );
-    const context=result.rows.map(row=>row.content);
-    const answer=await getAnswer(question,context);
+    const context = result.rows.map(row => row.content).join("\n\n");
+    const answer = await getAnswer(question, context);
     return res.json({
         answer,
         sources:result.rows
